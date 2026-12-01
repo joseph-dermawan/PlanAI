@@ -13,6 +13,17 @@
   The intelligent command center that unifies your chaotic communication channels into one seamless schedule.
 </p>
 
+> [!TIP]
+> **Quick Reproducibility (4 Steps)**
+> ```bash
+> git clone https://github.com/joseph-dermawan/PlanAI.git && cd PlanAI
+> python3 -m venv .venv && source .venv/bin/activate
+> pip install -r requirements.txt
+> cp .env.example .env   # Fill in your API keys (or run offline unit check: python3 test_date_format.py)
+> uvicorn main:app --reload --port 8000
+> ```
+> See [Quick Start](#-quick-start) below for full Supabase schema and Telegram webhook setup.
+
 ---
 
 ## 🎯 The Problem We Solve
