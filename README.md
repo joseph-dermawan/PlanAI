@@ -281,7 +281,7 @@ When you add an event, PlanAI searches the web for relevant information:
 
 ```bash
 # Clone the repository
-git clone https://github.com/dannylhk/PlanAI.git
+git clone https://github.com/joseph-dermawan/PlanAI.git
 cd PlanAI
 
 # Create virtual environment
@@ -294,7 +294,11 @@ pip install -r requirements.txt
 
 ### Configuration
 
-Create a `.env` file in the project root:
+Copy `.env.example` to `.env` and fill in your API keys:
+
+```bash
+cp .env.example .env
+```
 
 ```env
 TELEGRAM_BOT_TOKEN=your_telegram_bot_token
@@ -453,6 +457,7 @@ CS2103T lecture tomorrow at 2pm at I3
 PlanAI/
 ├── main.py                 # FastAPI entry + APScheduler (9 PM briefing)
 ├── requirements.txt        # Python dependencies
+├── .env.example            # Environment variable template
 ├── .env                    # Environment variables (not in git)
 │
 ├── app/
@@ -478,12 +483,14 @@ PlanAI/
 │       ├── crud.py         # Database operations
 │       └── db.py           # Supabase client
 │
-└── tests/
-    ├── test_agenda.py      # /agenda feature tests
-    ├── test_briefing.py    # Nightly briefing tests
-    ├── test_track.py       # /track command tests
-    ├── test_statefulness.py # Update detection tests
-    └── test_conflict_fix.py # Conflict detection tests
+├── test_agenda.py          # /agenda feature tests
+├── test_briefing.py        # Nightly briefing tests
+├── test_conflict_fix.py    # Conflict detection tests
+├── test_core.py            # Core LLM extraction tests
+├── test_date_format.py     # Date formatting tests
+├── test_db.py              # Database CRUD tests
+├── test_statefulness.py    # Update detection tests
+└── test_track.py           # /track command tests
 ```
 
 ---
@@ -530,10 +537,10 @@ PlanAI/
 
 ## 👥 Contributors
 
-| Role         | Responsibility                                      |
-| ------------ | --------------------------------------------------- |
-| **Member A** | LLM Integration, Web Research Agent, Database Layer |
-| **Member B** | Bot UX, Message Routing, Telegram Integration       |
+| Role                         | Contributor                                  | Responsibility                                      |
+| ---------------------------- | -------------------------------------------- | --------------------------------------------------- |
+| **AI, Agent & Data Layer**   | Joseph Dermawan (`@joseph-dermawan`)         | LLM Integration, Web Research Agent, Database Layer |
+| **Bot UX & Integration**     | Danny (`@dannylhk`)                          | Bot UX, Message Routing, Telegram Integration       |
 
 ---
 

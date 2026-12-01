@@ -2,7 +2,7 @@
 import asyncio
 from app.core.llm import extract_event_from_text
 from app.core.agent import enrich_event
-from app.services.crud import save_event
+from app.services.crud import save_event_to_db
 
 async def main():
     text = "Let's meet for the Hackathon Demo next Friday at 2pm at NUS."
@@ -18,8 +18,8 @@ async def main():
         # This is the 'Wow' factor
         event = await enrich_event(event)
         
-        # 3. SAVE (Mock DB)
-        await save_event(event)
+        # 3. SAVE (DB)
+        await save_event_to_db(event)
         
         print("\n🎉 FINAL JSON OBJECT:")
         print(event.model_dump_json(indent=2))
